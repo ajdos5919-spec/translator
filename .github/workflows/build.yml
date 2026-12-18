@@ -7,7 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download project
-        run: curl -fL -o project.zip "https://github.com"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/ajdos5919-spec/translator/contents/project.zip -H "Accept: application/vnd.github.raw+json" > project.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
