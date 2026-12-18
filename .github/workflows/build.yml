@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download project
-        run: curl -fL -o project.zip "https://github.com{{ github.repository }}/raw/main/project.zip"
+        run: curl -fL -o project.zip "https://github.com"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
