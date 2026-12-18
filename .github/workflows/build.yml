@@ -7,7 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download project
-        run: curl -fL -o project.zip https://githubusercontent.com
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view --repo ${{ github.repository }} 2>/dev/null || gh api repos/${{ github.repository }}/contents/project.zip -H "Accept: application/vnd.github.raw+json" > project.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
