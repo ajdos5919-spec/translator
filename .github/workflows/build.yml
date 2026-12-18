@@ -6,9 +6,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-        with:
-          ref: main
+      - name: Download project
+        run: curl -L -o project.zip https://githubusercontent.com
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -25,3 +24,4 @@ jobs:
         with:
           name: app-debug
           path: proj/app/build/outputs/apk/debug/app-debug.apk
+          concurrency: 
